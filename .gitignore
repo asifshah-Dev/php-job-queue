@@ -1,0 +1,33 @@
+# Composer dependencies (installed per-machine)
+/vendor/
+
+# Composer lock file — libraries don't commit this
+composer.lock
+
+# Environment files
+.env
+.env.local
+
+# IDE / editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# PHPUnit
+.phpunit.result.cache
+phpunit.xml.bak
+
+# Logs and temp files
+*.log
+*.tmp
+*.bak
+
+# Build artifacts
+/build/
+/dist/
