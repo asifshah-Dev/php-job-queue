@@ -70,6 +70,8 @@ composer require asifshah-dev/php-job-queue
 
 **1. Create the tables:**
 
+- The database must exist — create it first
+
 ```php
 <?php
 require 'vendor/autoload.php';
