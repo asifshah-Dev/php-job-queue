@@ -62,7 +62,7 @@ composer require asifshah-dev/php-job-queue
 **Requirements:**
 
 - PHP 8.1+
-- MySQL 8.0+ (for `FOR UPDATE SKIP LOCKED`)
+- MySQL 5.7+ or MariaDB 10.2+
 
 ---
 
@@ -318,7 +318,7 @@ Workers cooperate through the shared MySQL table. The atomic claim prevents two 
 ## The design
 
 - **The queue is a MySQL table.** `INSERT` to push, `UPDATE` to mark done.
-- **Atomic claim:** in one transaction, `SELECT ... FOR UPDATE SKIP LOCKED` locks a row and `UPDATE` marks it `processing`.
+- **Atomic claim:** in one transaction, `SELECT ... FOR* *UPDATE` locks a row and `UPDATE` marks it `processing`.
 - **Retries:** an `attempts` counter and an `available_at` timestamp. Failed jobs go back to `pending` with a future `available_at`.
 - **Visibility timeout:** any `processing` job with `locked_at` older than the timeout is recovered.
 - **Dead-letter:** after `max_attempts` attempts without success, the job is moved to `failed_jobs` for review.
