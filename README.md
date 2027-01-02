@@ -57,7 +57,6 @@ Producer (web request)              Worker (background process)
 composer require asifshah-dev/php-job-queue
 ```
 
-> Not yet published on Packagist. This command will work once v0.1.0 is released.
 
 **Requirements:**
 
@@ -365,7 +364,7 @@ composer install
 ./vendor/bin/phpunit
 ```
 
-The test suite will cover atomic claims under concurrent workers, retry with backoff, visibility timeout recovery, dead-lettering after max attempts, priority ordering, and delayed jobs.
+The test suite covers atomic claims, retry with backoff, visibility timeout recovery, dead-lettering after max attempts, priority ordering, delayed jobs, and claim token protection against stale workers.
 
 ---
 
